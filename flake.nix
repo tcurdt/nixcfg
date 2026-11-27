@@ -2,11 +2,9 @@
   inputs = {
 
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
-    # nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
-    # nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
+    # nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
     darwin.url = "github:LnL7/nix-darwin/nix-darwin-26.05";
-    # darwin.url = "github:LnL7/nix-darwin/nix-darwin-26.05";
     darwin.inputs.nixpkgs.follows = "nixpkgs";
 
     home-manager.url = "github:nix-community/home-manager/release-26.05";
@@ -15,7 +13,6 @@
 
     impermanence.url = "github:nix-community/impermanence";
 
-    # comin.url = "github:nlewo/comin/v0.11.0";
     # comin.url = "github:nlewo/comin";
     # comin.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -48,11 +45,8 @@
     }@inputs:
     let
       systems = [
-        # "x86_64-darwin"
         "aarch64-darwin"
         "x86_64-linux"
-        # "i686-linux"
-        # "aarch64-linux"
       ];
       forAllSystems = nixpkgs.lib.genAttrs systems;
     in
@@ -68,31 +62,23 @@
       };
 
       packages = forAllSystems (system: import ./packages nixpkgs.legacyPackages.${system});
-      # formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.alejandra)
 
       overlays = import ./overlays { inherit inputs; };
 
       nixosConfigurations = {
 
-        #         utm-arm = nixpkgs.lib.nixosSystem {
-        #           specialArgs = {
-        #             inherit inputs;
-        #           };
-        #           modules = [ ./machines/utm-arm.nix ];
-        #         };
-        #
-        #         utm-x86 = nixpkgs.lib.nixosSystem {
-        #           specialArgs = {
-        #             inherit inputs;
-        #           };
-        #           modules = [ ./machines/utm-x86.nix ];
-        #         };
-
-        # utm-x86-desktop = nixpkgs.lib.nixosSystem {
+        # utm-arm = nixpkgs.lib.nixosSystem {
         #   specialArgs = {
         #     inherit inputs;
         #   };
-        #   modules = [ ./machines/utm-x86-desktop.nix ];
+        #   modules = [ ./machines/utm-arm.nix ];
+        # };
+
+        # utm-x86 = nixpkgs.lib.nixosSystem {
+        #   specialArgs = {
+        #     inherit inputs;
+        #   };
+        #   modules = [ ./machines/utm-x86.nix ];
         # };
 
         kube-michael = nixpkgs.lib.nixosSystem {
@@ -106,44 +92,6 @@
           ];
         };
 
-        # app = nixpkgs.lib.nixosSystem {
-        #   specialArgs = {
-        #     inherit inputs;
-        #   };
-        #   modules = [
-        #     ./machines/app.nix
-        #     comin.nixosModules.comin
-        #     (import ./modules/comin.nix)
-        #   ];
-        # };
-
-        # home-goe = nixpkgs.lib.nixosSystem {
-        #   specialArgs = {
-        #     inherit inputs;
-        #   };
-        #   modules = [
-        #     ./machines/home-goe.nix
-        #     comin.nixosModules.comin
-        #     (import ./modules/comin.nix)
-        #   ];
-        # };
-
-        # home-ber = nixpkgs.lib.nixosSystem {
-        #   specialArgs = {
-        #     inherit inputs;
-        #   };
-        #   modules = [
-        #     ./machines/home-ber.nix
-        #     comin.nixosModules.comin
-        #     (import ./modules/comin.nix)
-        #   ];
-        # };
-
-        # rpi-zero = nixpkgs.lib.nixosSystem {
-        #   specialArgs = { inherit inputs; };
-        #   modules = [ ./machines/rpi-zero.nix ];
-        # };
-
       };
 
       # deploy.nodes = {
@@ -156,26 +104,7 @@
       #       path = deploy-rs.lib.aarch64-linux.activate.nixos self.nixosConfigurations.utm-arm;
       #     };
       #   };
-      #   # app = {
-      #   #   hostname = "5.189.130.53";
-      #   #   remoteBuild = false;
-      #   #   sshUser = "root";
-      #   #   profiles.system = {
-      #   #     user = "root";
-      #   #     path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.app;
-      #   #   };
-      #   # };
       # };
-
-      # images = {
-      #   rpi-zero = self.nixosConfigurations.rpi-zero.config.system.build.sdImage;
-      # };
-
-      # nix build .#packages.aarch64-linux.utm
-      # packages.aarch64-linux.utm = self.nixosConfigurations.utm-arm.config.formats.iso;
-
-      # nix build .#packages.x86_64-linux.utm
-      # packages.x86_64-linux.utm = self.nixosConfigurations.utm-x86.config.formats.iso;
 
     };
 }

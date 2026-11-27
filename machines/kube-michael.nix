@@ -12,7 +12,6 @@
     ../modules/users.nix
 
     ../modules/k3s.nix
-    # { services.k3s.package = pkgs.k3s_1_35; }
     ../modules/maintenance.nix
 
     ../users/root.nix
